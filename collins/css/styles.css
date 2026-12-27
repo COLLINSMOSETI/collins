@@ -1,0 +1,118 @@
+:root {
+  --bg-obsidian: #0a0c0e;
+  --bg-surface: #111519;
+  --accent-sand: #d8b98a;
+  --accent-sage: #8fb3ad;
+  --line-subtle: rgba(255, 255, 255, 0.1);
+  --text-primary: #f4f3ef;
+  --text-secondary: #c7cbc8;
+  --text-muted: #989e9b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle frosted surface used consistently across sections */
+.surface-panel {
+  background: rgba(17, 21, 25, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-scrolled {
+  background: rgba(10, 12, 14, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(95deg, rgba(10, 12, 14, 0.88) 0%, rgba(10, 12, 14, 0.62) 55%, rgba(10, 12, 14, 0.45) 100%),
+    linear-gradient(180deg, rgba(10, 12, 14, 0.52) 0%, rgba(10, 12, 14, 0.25) 45%, rgba(10, 12, 14, 0.98) 100%);
+}
+
+/* Full-bleed project background card scrims */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: var(--bg-surface);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(216, 185, 138, 0.42);
+}
+
+.project-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-card-bg {
+  transform: scale(1.045);
+}
+
+.project-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 14, 0.35) 0%,
+    rgba(10, 12, 14, 0.72) 48%,
+    rgba(10, 12, 14, 0.94) 100%
+  );
+}
+
+.project-card-scrim-side {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 12, 14, 0.94) 0%, rgba(10, 12, 14, 0.78) 52%, rgba(10, 12, 14, 0.36) 100%),
+    linear-gradient(180deg, rgba(10, 12, 14, 0.35) 0%, rgba(10, 12, 14, 0.85) 100%);
+}
+
+@media (max-width: 767px) {
+  .project-card-scrim-side {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 12, 14, 0.42) 0%,
+      rgba(10, 12, 14, 0.78) 45%,
+      rgba(10, 12, 14, 0.95) 100%
+    );
+  }
+}
+
+.portrait-frame {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--bg-surface);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

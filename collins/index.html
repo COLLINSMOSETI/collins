@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collins Moseti — Developer, Founder of Komal &amp; Co-Founder of Trovola Technologies</title>
+  <meta name="description" content="Personal portfolio of Collins Moseti, software developer, founder of Komal, and co-founder of Trovola Technologies. Creator of the Komal work communication app and developer on Confy BnB." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-[#d8b98a]/30 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="surface-panel rounded-lg px-4 py-2.5 flex items-center gap-2 text-sm text-[#f4f3ef] border border-[#d8b98a]/35">
+      <i data-lucide="check" class="w-4 h-4 text-[#d8b98a]"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 whitespace-nowrap shrink-0">
+        <span class="w-8 h-8 rounded-full border border-[#d8b98a]/50 bg-[#d8b98a]/10 flex items-center justify-center text-xs font-semibold tracking-wider text-[#d8b98a]">
+          CM
+        </span>
+        <span class="text-sm font-medium tracking-wide text-[#f4f3ef]">Collins Moseti</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-[#a6aba8]">
+        <a href="#about" class="hover:text-[#f4f3ef] transition-colors">About</a>
+        <a href="#projects" class="hover:text-[#f4f3ef] transition-colors">Projects</a>
+        <a href="#ventures" class="hover:text-[#f4f3ef] transition-colors">Companies</a>
+        <a href="#contact" class="hover:text-[#f4f3ef] transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/15 text-[#c7cbc8] hover:text-[#d8b98a] hover:border-[#d8b98a]/50 transition-colors"
+        >
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+        </a>
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#d8b98a] text-[#0a0c0e] px-4 py-2 text-xs font-semibold tracking-wide hover:bg-[#e5cba2] transition-colors whitespace-nowrap shrink-0"
+        >
+          <span>Contact</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg border border-white/15 text-[#f4f3ef]">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden px-5 pb-5 pt-2 nav-scrolled border-t border-white/10">
+      <div class="flex flex-col gap-3 text-sm text-[#d4d6d3]">
+        <a href="#about" class="mobile-nav-link py-1.5 hover:text-[#d8b98a] transition-colors">About</a>
+        <a href="#projects" class="mobile-nav-link py-1.5 hover:text-[#d8b98a] transition-colors">Projects</a>
+        <a href="#ventures" class="mobile-nav-link py-1.5 hover:text-[#d8b98a] transition-colors">Companies</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 hover:text-[#d8b98a] transition-colors">Contact</a>
+        <a
+          href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-1.5 text-[#d8b98a] inline-flex items-center gap-2"
+        >
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
+      <img
+        src="assets/hero-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 hero-scrim"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Intro -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#d8b98a] font-medium">
+              Software Developer &nbsp;/&nbsp; Founder
+            </p>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight leading-[1.06] text-[#f4f3ef]">
+              Collins <span class="font-semibold">Moseti</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#d2d5d2] leading-relaxed max-w-xl font-light">
+              I'm a developer and founder of <span class="text-[#f4f3ef] font-medium">Komal</span>, a software company where I built the Komal app for focused company communication, and co-founder of <span class="text-[#f4f3ef] font-medium">Trovola Technologies</span>. I also design and develop <span class="text-[#f4f3ef] font-medium">POS systems</span> and have worked across multiple projects including <span class="text-[#f4f3ef] font-medium">Confy BnB</span>.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 rounded-full bg-[#f4f3ef] text-[#0a0c0e] px-6 py-3 text-sm font-medium hover:bg-[#d8b98a] transition-colors"
+              >
+                <span>View My Work</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full surface-panel text-[#f4f3ef] px-6 py-3 text-sm font-medium hover:border-[#d8b98a]/50 transition-colors"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4 text-[#d8b98a]"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+            <!-- Role Strip -->
+            <div class="grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-white/15">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-[#989e9b] mb-1">Founder</div>
+                <div class="text-sm font-medium text-[#f4f3ef]">Komal</div>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-[#989e9b] mb-1">Co-Founder</div>
+                <div class="text-sm font-medium text-[#f4f3ef]">Trovola Tech</div>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-[#989e9b] mb-1">Projects</div>
+                <div class="text-sm font-medium text-[#f4f3ef]">Komal, POS &amp; Confy BnB</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Portrait -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <figure class="portrait-frame rounded-2xl overflow-hidden w-full max-w-sm">
+              <div class="aspect-[4/5] relative overflow-hidden">
+                <img
+                  src="assets/collins-portrait.jpg"
+                  alt="Portrait of Collins Moseti"
+                  class="w-full h-full object-cover object-top"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a0c0e]/90 via-[#0a0c0e]/35 to-transparent"></div>
+                <figcaption class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <p class="text-sm font-medium text-[#f4f3ef]">Collins Moseti</p>
+                    <p class="text-xs text-[#c7cbc8]">Developer · Founder</p>
+                  </div>
+                  <a
+                    href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Collins Moseti LinkedIn profile"
+                    class="w-9 h-9 rounded-full bg-[#0a0c0e]/60 border border-white/20 flex items-center justify-center text-[#d8b98a] hover:bg-[#d8b98a] hover:text-[#0a0c0e] transition-colors"
+                  >
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                  </a>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-28 bg-[#0a0c0e]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-4 space-y-2.5">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#d8b98a]">About</p>
+            <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-[#f4f3ef] leading-tight">
+              Developer &amp; company builder.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 space-y-6">
+            <p class="text-base sm:text-lg text-[#c7cbc8] leading-relaxed font-light">
+              I build software aimed at solving practical everyday problems. Through <strong class="text-[#f4f3ef] font-medium">Komal</strong>, I founded a software company and developed the Komal app to give teams a clean place to handle work communication without mixing it with personal WhatsApp chats. Alongside Komal, I co-founded <strong class="text-[#f4f3ef] font-medium">Trovola Technologies</strong> and have been involved in multiple software projects including <strong class="text-[#f4f3ef] font-medium">POS design and development</strong> as well as <strong class="text-[#f4f3ef] font-medium">Confy BnB</strong>.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
+              <div class="pt-4 space-y-1.5">
+                <h3 class="text-sm font-medium text-[#f4f3ef]">Software Development</h3>
+                <p class="text-xs text-[#989e9b] leading-relaxed">Web and app builds from initial planning through delivery.</p>
+              </div>
+              <div class="pt-4 space-y-1.5">
+                <h3 class="text-sm font-medium text-[#f4f3ef]">Company Leadership</h3>
+                <p class="text-xs text-[#989e9b] leading-relaxed">Founder at Komal and Co-Founder at Trovola Technologies.</p>
+              </div>
+              <div class="pt-4 space-y-1.5">
+                <h3 class="text-sm font-medium text-[#f4f3ef]">Multiple Projects</h3>
+                <p class="text-xs text-[#989e9b] leading-relaxed">Hands-on experience across team apps, POS design &amp; development, hospitality, and custom software.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Each project with its own related full-bleed background image) -->
+    <section id="projects" class="py-20 sm:py-28 bg-[#0c0e11] border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="space-y-2.5">
+            <p class="text-xs uppercase tracking-[0.2em] text-[#d8b98a]">Projects</p>
+            <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-[#f4f3ef]">
+              Selected Work &amp; Builds
+            </h2>
+            <p class="text-sm sm:text-base text-[#a6aba8] max-w-xl font-light">
+              A closer look at selected products and software companies I've built and contributed to. Beyond these highlights, I have also done multiple projects across web, business software, and custom builds.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            <button
+              type="button"
+              data-filter="All"
+              class="filter-btn rounded-full px-4 py-1.5 text-xs font-medium tracking-wide border transition-colors bg-[#f4f3ef] text-[#0a0c0e] border-[#f4f3ef]"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="Apps"
+              class="filter-btn rounded-full px-4 py-1.5 text-xs font-medium tracking-wide border transition-colors bg-white/5 text-[#c7cbc8] border-white/15 hover:border-[#d8b98a]/50"
+            >
+              Apps &amp; Products
+            </button>
+            <button
+              type="button"
+              data-filter="Companies"
+              class="filter-btn rounded-full px-4 py-1.5 text-xs font-medium tracking-wide border transition-colors bg-white/5 text-[#c7cbc8] border-white/15 hover:border-[#d8b98a]/50"
+            >
+              Companies
+            </button>
+          </div>
+        </div>
+
+        <!-- Featured Project 1: Komal (Full-width feature card with studio/workspace background) -->
+        <article
+          data-project-category="Apps,Companies"
+          class="project-card reveal rounded-2xl min-h-[340px] sm:min-h-[380px] flex items-end md:items-center"
+        >
+          <img
+            src="assets/komal-bg.jpg"
+            alt="Modern dark workspace for Komal software company and communication app"
+            class="project-card-bg"
+          />
+          <div class="project-card-scrim-side"></div>
+
+          <div class="relative z-10 p-7 sm:p-10 lg:p-12 max-w-2xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <span class="px-3 py-1 rounded-full bg-[#d8b98a]/20 text-[#d8b98a] border border-[#d8b98a]/35 font-medium">
+                Founder · Software Company
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#e4e6e4] border border-white/15">
+                Work Communication App
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-3xl sm:text-4xl font-medium text-[#f4f3ef] tracking-tight">Komal</h3>
+              <p class="text-sm sm:text-base text-[#d4d7d4] leading-relaxed font-light">
+                I founded <strong class="text-[#f4f3ef] font-medium">Komal</strong> as a software company and built the <strong class="text-[#f4f3ef] font-medium">Komal app</strong> to solve a common team problem: companies mixing urgent work discussions with personal WhatsApp chats. The app keeps work conversations separate, organized, and focused inside one dedicated space.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-white/15 text-xs">
+              <div>
+                <span class="block text-[#989e9b] uppercase tracking-wider mb-0.5">What it solves</span>
+                <span class="text-[#f4f3ef]">Separates team work chats from personal WhatsApp messages</span>
+              </div>
+              <div>
+                <span class="block text-[#989e9b] uppercase tracking-wider mb-0.5">My role</span>
+                <span class="text-[#f4f3ef]">Founder &amp; Lead Developer</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Row: POS Design & Development + Confy BnB -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- POS Systems -->
+          <article
+            data-project-category="Apps"
+            class="project-card reveal rounded-2xl min-h-[420px] flex items-end"
+          >
+            <img
+              src="assets/pos-bg.jpg"
+              alt="Modern touchscreen point of sale terminal on a boutique cafe counter"
+              class="project-card-bg"
+            />
+            <div class="project-card-scrim"></div>
+
+            <div class="relative z-10 p-7 sm:p-8 space-y-4 w-full">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-[#d8b98a]/20 text-[#d8b98a] border border-[#d8b98a]/35 font-medium">
+                  POS Design &amp; Development
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-[#e4e6e4] border border-white/15">
+                  Business Systems
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-2xl sm:text-3xl font-medium text-[#f4f3ef] tracking-tight">POS Systems</h3>
+                <p class="text-sm text-[#d4d7d4] leading-relaxed font-light">
+                  I design and develop Point of Sale (POS) systems tailored for real retail and hospitality counters—covering clean checkout interfaces, product and stock tracking, sales records, and reliable day-to-day workflows.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+                <span class="text-[#c7cbc8]">UI Design &amp; Full Development</span>
+                <a href="#contact" class="text-[#d8b98a] hover:text-[#f4f3ef] inline-flex items-center gap-1 transition-colors">
+                  <span>Request a POS</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Confy BnB -->
+          <article
+            data-project-category="Apps"
+            class="project-card reveal rounded-2xl min-h-[420px] flex items-end"
+          >
+            <img
+              src="assets/confy-bnb-bg.jpg"
+              alt="Sunlit minimalist boutique apartment representing Confy BnB"
+              class="project-card-bg"
+            />
+            <div class="project-card-scrim"></div>
+
+            <div class="relative z-10 p-7 sm:p-8 space-y-4 w-full">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-[#d8b98a]/20 text-[#d8b98a] border border-[#d8b98a]/35 font-medium">
+                  Hospitality Project
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white/10 text-[#e4e6e4] border border-white/15">
+                  Developer
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="text-2xl sm:text-3xl font-medium text-[#f4f3ef] tracking-tight">Confy BnB</h3>
+                <p class="text-sm text-[#d4d7d4] leading-relaxed font-light">
+                  A BnB and short-stay project I worked on, designed around giving guests a clean, comfortable way to view spaces, understand stay details, and connect easily for bookings.
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs">
+                <span class="text-[#c7cbc8]">Stays &amp; Booking Experience</span>
+                <a href="#contact" class="text-[#d8b98a] hover:text-[#f4f3ef] inline-flex items-center gap-1 transition-colors">
+                  <span>Ask about it</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Trovola Technologies (Full-width Feature Card) -->
+        <article
+          data-project-category="Companies"
+          class="project-card reveal rounded-2xl min-h-[320px] sm:min-h-[350px] flex items-end md:items-center"
+        >
+          <img
+            src="assets/trovola-bg.jpg"
+            alt="Modern glass-walled software studio at dusk for Trovola Technologies"
+            class="project-card-bg"
+          />
+          <div class="project-card-scrim-side"></div>
+
+          <div class="relative z-10 p-7 sm:p-10 lg:p-12 max-w-2xl space-y-5">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <span class="px-3 py-1 rounded-full bg-[#8fb3ad]/20 text-[#b7d6d1] border border-[#8fb3ad]/35 font-medium">
+                Co-Founder · Software Company
+              </span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-[#e4e6e4] border border-white/15">
+                Software &amp; Digital Solutions
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-3xl sm:text-4xl font-medium text-[#f4f3ef] tracking-tight">Trovola Technologies</h3>
+              <p class="text-sm sm:text-base text-[#d4d7d4] leading-relaxed font-light">
+                A software company I co-founded alongside partners. Together we work on software development, practical digital tools, and technology projects for growing businesses and teams.
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs">
+              <span class="text-[#c7cbc8]">Co-Founder &amp; Software Developer</span>
+              <a href="#contact" class="text-[#d8b98a] hover:text-[#f4f3ef] inline-flex items-center gap-1 transition-colors">
+                <span>Connect with me</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Multiple Projects Note -->
+        <div class="reveal surface-panel rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#d8b98a]">More Work</p>
+            <h3 class="text-lg font-medium text-[#f4f3ef]">Multiple additional projects delivered</h3>
+            <p class="text-sm text-[#a6aba8] font-light leading-relaxed">
+              In addition to Komal, POS systems, Confy BnB, and Trovola Technologies, I have been involved in multiple other software projects across design, development, and collaboration.
+            </p>
+          </div>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-medium text-[#f4f3ef] hover:border-[#d8b98a]/60 hover:text-[#d8b98a] transition-colors shrink-0 self-start sm:self-center"
+          >
+            <span>Discuss a project</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companies Summary Section -->
+    <section id="ventures" class="py-20 sm:py-24 bg-[#0a0c0e] border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="reveal space-y-2.5">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#d8b98a]">Companies</p>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-[#f4f3ef]">
+            Leadership &amp; Software Ventures
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 reveal">
+          <div class="surface-panel rounded-2xl p-7 sm:p-9 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-medium text-[#f4f3ef]">Komal</h3>
+              <span class="text-xs uppercase tracking-wider text-[#d8b98a] font-medium">Founder</span>
+            </div>
+            <p class="text-sm text-[#b9bebc] leading-relaxed font-light">
+              Software company founded by Collins Moseti. Home to the Komal communication app built so organizations can keep workplace conversations separate from WhatsApp.
+            </p>
+          </div>
+
+          <div class="surface-panel rounded-2xl p-7 sm:p-9 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-medium text-[#f4f3ef]">Trovola Technologies</h3>
+              <span class="text-xs uppercase tracking-wider text-[#8fb3ad] font-medium">Co-Founder</span>
+            </div>
+            <p class="text-sm text-[#b9bebc] leading-relaxed font-light">
+              Co-founded software company focused on engineering reliable software systems, product delivery, and collaborative technology builds.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-28 bg-[#0c0e11] border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="reveal grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Contact Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-xs uppercase tracking-[0.2em] text-[#d8b98a]">Contact</p>
+              <h2 class="text-3xl sm:text-4xl font-light tracking-tight text-[#f4f3ef]">
+                Get in touch
+              </h2>
+              <p class="text-sm sm:text-base text-[#a6aba8] leading-relaxed font-light">
+                Reach out directly for software projects, partnerships, or to connect on LinkedIn.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Phone -->
+              <div class="surface-panel rounded-xl p-4 flex items-center justify-between gap-3">
+                <a href="tel:0703502267" class="flex items-center gap-3.5 min-w-0 group">
+                  <div class="w-10 h-10 rounded-lg bg-[#d8b98a]/15 border border-[#d8b98a]/30 flex items-center justify-center text-[#d8b98a] shrink-0">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] uppercase tracking-wider text-[#989e9b]">Phone</p>
+                    <p class="text-sm font-medium text-[#f4f3ef] group-hover:text-[#d8b98a] transition-colors">0703502267</p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  data-copy="0703502267"
+                  class="copy-btn p-2 rounded-lg text-[#989e9b] hover:text-[#d8b98a] hover:bg-white/5 transition-colors shrink-0"
+                  title="Copy phone number"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Email -->
+              <div class="surface-panel rounded-xl p-4 flex items-center justify-between gap-3">
+                <a href="mailto:moseticollins20@gmail.com" class="flex items-center gap-3.5 min-w-0 group">
+                  <div class="w-10 h-10 rounded-lg bg-[#8fb3ad]/15 border border-[#8fb3ad]/30 flex items-center justify-center text-[#8fb3ad] shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] uppercase tracking-wider text-[#989e9b]">Email</p>
+                    <p class="text-sm font-medium text-[#f4f3ef] truncate group-hover:text-[#8fb3ad] transition-colors">moseticollins20@gmail.com</p>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  data-copy="moseticollins20@gmail.com"
+                  class="copy-btn p-2 rounded-lg text-[#989e9b] hover:text-[#8fb3ad] hover:bg-white/5 transition-colors shrink-0"
+                  title="Copy email address"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="surface-panel rounded-xl p-4 flex items-center justify-between gap-3 group hover:border-[#d8b98a]/40 transition-colors"
+              >
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-[#f4f3ef] shrink-0 group-hover:text-[#d8b98a] transition-colors">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] uppercase tracking-wider text-[#989e9b]">LinkedIn</p>
+                    <p class="text-sm font-medium text-[#f4f3ef] truncate">Collins Moseti</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#989e9b] group-hover:text-[#d8b98a] transition-colors shrink-0"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="surface-panel rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="sender-name" class="text-xs font-medium text-[#c7cbc8]">Your Name</label>
+                  <input
+                    id="sender-name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    class="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-[#f4f3ef] placeholder-[#6c7270] focus:outline-none focus:border-[#d8b98a]/60 transition-colors"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="sender-email" class="text-xs font-medium text-[#c7cbc8]">Your Email</label>
+                  <input
+                    id="sender-email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-[#f4f3ef] placeholder-[#6c7270] focus:outline-none focus:border-[#d8b98a]/60 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="sender-subject" class="text-xs font-medium text-[#c7cbc8]">Subject</label>
+                <input
+                  id="sender-subject"
+                  type="text"
+                  required
+                  placeholder="Project inquiry or message"
+                  class="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-[#f4f3ef] placeholder-[#6c7270] focus:outline-none focus:border-[#d8b98a]/60 transition-colors"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="sender-message" class="text-xs font-medium text-[#c7cbc8]">Message</label>
+                <textarea
+                  id="sender-message"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-sm text-[#f4f3ef] placeholder-[#6c7270] focus:outline-none focus:border-[#d8b98a]/60 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <p id="form-status" class="text-xs text-[#8fb3ad]"></p>
+                <button
+                  type="submit"
+                  class="inline-flex items-center gap-2 rounded-full bg-[#f4f3ef] text-[#0a0c0e] px-6 py-3 text-sm font-medium hover:bg-[#d8b98a] transition-colors"
+                >
+                  <span>Send Email</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#080a0c] border-t border-white/5 py-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8d9290]">
+      <p>© 2026 Collins Moseti · Komal &amp; Trovola Technologies</p>
+      <div class="flex items-center gap-5">
+        <a href="tel:0703502267" class="hover:text-[#d8b98a] transition-colors">0703502267</a>
+        <a href="mailto:moseticollins20@gmail.com" class="hover:text-[#d8b98a] transition-colors">Email</a>
+        <a
+          href="https://www.linkedin.com/in/collins-moseti-01138b346?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#d8b98a] transition-colors"
+        >LinkedIn</a>
+        <a href="#home" class="hover:text-[#f4f3ef] transition-colors inline-flex items-center gap-1">
+          <span>Top</span>
+          <i data-lucide="arrow-up" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
